@@ -1,0 +1,103 @@
+.chat-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  flex-shrink: 0;
+  height: 60px;
+  background: #f0f2f5;
+}
+
+
+.message-input {
+  flex-shrink: 0;
+  height: 60px;
+  background: #f0f2f5;
+}
+
+.chat-body {
+  height: 821px;
+  overflow-y: scroll;
+  padding: 12px;
+  background: #efeae2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* COMMON MESSAGE */
+.message-in,
+.message-out {
+  max-width: 65%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+/* RECEIVER (LEFT) */
+.message-in {
+  align-self: flex-start;
+  background: #ffffff;
+  border-top-left-radius: 0;
+}
+
+/* SENDER (RIGHT) */
+.message-out {
+  align-self: flex-end;
+  background: #dcf8c6;
+  border-top-right-radius: 0;
+}
+
+
+
+/* AUDIO CALL FULL SCREEN */
+.audio-call-wrapper {
+  flex: 1;
+  background: #0b141a;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* USER INFO */
+.audio-call-header {
+  text-align: center;
+}
+
+.audio-call-header h5 {
+  font-size: 18px;
+}
+
+/* CONTROLS */
+.audio-call-controls {
+  display: flex;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.audio-call-controls button {
+  width: 55px;
+  height: 55px;
+}
+
+.end-call {
+  background: #ff3b30 !important;
+}
+
+/* CALL ICON */
+.call-icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #54656f;
+}
+
+.call-icon:hover {
+  color: #25d366;
+}

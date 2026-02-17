@@ -1,0 +1,38 @@
+<div class="sidebar-header d-flex align-items-center justify-content-between p-3">
+  <div class="d-flex align-items-center">
+    <p-avatar image="https://i.pravatar.cc/40" shape="circle"></p-avatar>
+  </div>
+  <div>
+    <i class="pi pi-comment mx-2"></i>
+    <i class="pi pi-ellipsis-v"></i>
+  </div>
+</div>
+
+<div class="p-2">
+  <input 
+  type="text"
+  pInputText
+  placeholder="Search or start new chat"
+  class="w-100"
+/>
+</div>
+
+<div *ngFor="let chat of chatList; trackBy: trackByFn" 
+     (click)="selectChat(chat)"
+     class="d-flex align-items-center gap-3 py-3 px-2 pb-4 rounded chat-item position-relative"
+    >
+
+  <div class="position-relative">
+    <p-avatar image="https://i.pravatar.cc/40?img={{chat.id}}" shape="circle" styleClass="golden-avatar"></p-avatar>
+  </div>
+
+  <div class="flex-grow-1 overflow-hidden">
+    <div class="fw-semibold  small">
+      {{ chat.userName }}
+    </div>
+    <div class="text-secondary small text-truncate blur-text">
+      {{ chat.mobileNo }}
+    </div>
+  </div>
+</div>
+

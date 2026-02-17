@@ -1,0 +1,142 @@
+<div class="chat-wrapper" *ngIf="selectedChat; else noChat">
+
+  <!-- HEADER -->
+ <div class="chat-header d-flex align-items-center p-3 border-bottom justify-content-between">
+
+  <div class="d-flex align-items-center">
+    <p-avatar
+      image="https://i.pravatar.cc/40?img={{ selectedChat.id }}"
+      shape="circle">
+    </p-avatar>
+
+    <div class="ms-2">
+      <div class="fw-bold">{{ selectedChat.userName }}</div>
+      <small class="text-muted">
+        {{ chatService.isUserOnline(selectedChat.id) ? 'Online' : 'Offline' }}
+      </small>
+    </div>
+  </div>
+
+  <!-- CALL ICON -->
+   <!-- AUDIO CALL BUTTON -->
+  <button
+    pButton
+    icon="pi pi-phone"
+    class="p-button-rounded p-button-success"
+    (click)="startAudioCall()">
+  </button>
+
+</div>
+
+  <!-- BODY -->
+  <div class="chat-body p-3"  *ngIf="!isAudioCallActive" >
+ <div *ngFor="let msg of messages"
+  [ngClass]="{
+    'message-out': (msg.senderId) === loggedInUser,
+    'message-in': (msg.senderId) !== loggedInUser
+  }">
+  {{ msg.message }}
+
+</div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="message-input d-flex align-items-center p-2 border-top">
+    <input
+      type="text"
+      pInputText
+      [(ngModel)]="messageText"
+      (keyup.enter)="sendMessage()"
+      placeholder="Type a message"
+      class="flex-grow-1 mx-2">
+
+    <button
+      pButton
+      icon="pi pi-send"
+      class="p-button-rounded p-button-success"
+      (click)="sendMessage()">
+    </button>
+  </div>
+
+</div>
+
+<ng-template #noChat>
+  <div class="h-100 d-flex align-items-center justify-content-center text-muted">
+    Select a chat to start messaging
+  </div>
+</ng-template>
+
+
+<p-dialog
+  header="Incoming Call"
+  [(visible)]="incomingCallVisible"
+  modal="true"
+  [closable]="false"
+  styleClass="call-dialog" >
+
+  <div class="text-center">
+    <p class="fw-bold">📞 {{ incomingCallerId }} is calling...</p>
+
+    <button
+      pButton
+      label="Accept"
+      icon="pi pi-check"
+      class="p-button-success me-2"
+      (click)="acceptCall()">
+    </button>
+
+    <button
+      pButton
+      label="Reject"
+      icon="pi pi-times"
+      class="p-button-danger"
+      (click)="rejectCall()">
+    </button>
+  </div>
+</p-dialog>
+
+
+
+
+
+<!-- AUDIO CALL SCREEN -->
+<div class="audio-call-wrapper" *ngIf="isAudioCallActive">
+
+  <div class="audio-call-header">
+    <p-avatar
+      image="https://i.pravatar.cc/120?img={{ selectedChat.id }}"
+      shape="circle"
+      size="xlarge">
+    </p-avatar>
+
+    <h5 class="mt-3 mb-1">{{ selectedChat.userName }}</h5>
+    <small class="text-muted">
+      {{ callStatus }}
+    </small>
+  </div>
+
+  <div class="audio-call-controls">
+    <button
+      pButton
+      icon="pi pi-microphone"
+      class="p-button-rounded p-button-secondary"
+      (click)="toggleMute()">
+    </button>
+
+    <button
+      pButton
+      icon="pi pi-phone"
+      class="p-button-rounded p-button-danger end-call"
+      (click)="endCall()">
+    </button>
+
+    <button
+      pButton
+      icon="pi pi-volume-up"
+      class="p-button-rounded p-button-secondary">
+    </button>
+  </div>
+
+</div>
+
+<audio id="remoteAudio"></audio>

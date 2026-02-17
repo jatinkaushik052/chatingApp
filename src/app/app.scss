@@ -1,0 +1,45 @@
+.sidebar {
+  background-color: #f8f9fa;
+}
+
+.chat-scroll {
+  height: calc(100vh - 120px);
+}
+
+.chat-body {
+  background-color: #e5ddd5;
+}
+
+.chat-item {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chat-item:hover {
+  background-color: #ebebeb;
+}
+
+.message-bubble {
+  display: inline-block;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  max-width: 60%;
+  position: relative;
+  font-size: 14px;
+}
+
+.sent {
+  background-color: #dcf8c6;
+}
+
+.received {
+  background-color: white;
+}
+
+.message-time {
+  font-size: 10px;
+  text-align: right;
+  margin-top: 4px;
+  color: gray;
+}
